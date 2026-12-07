@@ -1,7 +1,8 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 import json
-from tools import TOOLS, FUNCTION_NAME_TO_FUNCTION_MAP #module ko .py extension k stth ni likhte
+from tools import TOOLS,run_tool #module ko .py extension k stth ni likhte
+from utilities.utilities import log
 import os
 load_dotenv() #looks for .env file by default and loads env variables
 client = OpenAI(
@@ -27,18 +28,11 @@ while(True):
        msg=response.choices[0].message
        if not msg.tool_calls:
           break 
+       log(f"step{step+1}:model requested{len(msg.tool_calls)} tool calls")   
        messages.append(msg) 
        
        for tool_call in msg.tool_calls:
-          func_name=tool_call.function.name
-          func_args={}
-          try:
-             func_args=json.loads(tool_call.function.arguments) 
-             fn=FUNCTION_NAME_TO_FUNCTION_MAP[func_name]
-             result=fn(**func_args)
-          except Exception as e:
-             result=f"Error while calling tool {func_name} with arguments {func_args}: {str(e)}"  
-        
+          result=run_tool(tool_call)
           messages.append({
             "role":"tool",
             "tool_id":tool_call.id,
@@ -59,5 +53,5 @@ while(True):
     "content":msg.content
     })#python m while k bhr access ho skt avariablre so am accessing msg
 
-    print("\n Assistant: "+ msg.content)
+    print("\n Assistant: "+ (msg.content or ""))
     
