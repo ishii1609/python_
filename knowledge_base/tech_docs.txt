@@ -1,0 +1,4 @@
+The technical documentation describes system architecture, setup instructions,
+deployment procedures, monitoring guidelines, and troubleshooting steps.
+
+Developers should update documentation when application behavior or configuration changes.

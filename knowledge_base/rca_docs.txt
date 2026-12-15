@@ -1,0 +1,4 @@
+A root cause analysis identifies the primary reason an incident occurred.
+
+The RCA process includes incident timeline, impact, root cause, corrective action,
+and preventive measures. Incident owners should update RCA findings and deadlines.

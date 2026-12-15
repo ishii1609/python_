@@ -1,0 +1,7 @@
+Employees can apply for leave through the HR portal.
+Leave requests should be submitted in advance, except during emergencies.
+
+Manager approval is required before leave is confirmed.
+Unused leave rules depend on the employee's contract and company policy.
+
+ maternity leave duration is 2 months
